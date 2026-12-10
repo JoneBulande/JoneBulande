@@ -6,10 +6,12 @@ Usage: python tools/make_svg.py tools/lain-avatar.jpg
 """
 import sys
 from html import escape
-from PIL import Image, ImageOps, ImageEnhance
+from PIL import Image, ImageOps, ImageEnhance, ImageDraw
 
-COLS, ROWS = 34, 25          # portrait size in characters (20px line height)
-RAMP = " .`'^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+COLS, ROWS = 68, 50          # portrait size in characters (8px font, 10px line height)
+ART_FONT, ART_LH = 8, 10
+ART_COLOR = None             # e.g. '#e5738f' to tint the portrait; None = theme text colour
+RAMP = " .:-=+*#%@"   # few levels + error diffusion = dithered look
 
 INFO = {
     "title": "jone@bulande",
@@ -42,19 +44,43 @@ THEMES = {
 
 
 def ascii_art(path, invert=False):
-    """Line-art style: dark pixels (hair, outlines) become dense characters, light pixels stay empty."""
+    """Floyd-Steinberg dithered ASCII. Dark theme: light areas dense. Light theme: dark areas dense (invert=True)."""
     img = Image.open(path).convert("L")
-    # characters are ~9.6px wide and 20px tall, so crop to that visual ratio before shrinking
-    img = ImageOps.fit(img, (COLS * 10, ROWS * 20), centering=(0.5, 0.5))
+    if not invert:
+        # dark theme: light areas (face, neck) are drawn dense, dark areas (hair, outlines) stay faint,
+        # and the white background is removed entirely
+        orig = img.copy()
+        w, h = img.size
+        for pt in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w - 1, h // 2), (0, h // 2)]:
+            if img.getpixel(pt) > 200:
+                ImageDraw.floodfill(img, pt, 0, thresh=40)
+        o, f = orig.load(), img.load()
+        out = Image.new("L", (w, h))
+        po = out.load()
+        for yy in range(h):
+            for xx in range(w):
+                changed = f[xx, yy] == 0 and o[xx, yy] > 200
+                po[xx, yy] = 0 if changed else int(255 * (0.22 + 0.78 * o[xx, yy] / 255))
+        img = out
+    # a character cell is ~4.8px wide x 10px tall at 8px font, so crop to that visual ratio first
+    img = ImageOps.fit(img, (COLS * 48, ROWS * 100), centering=(0.5, 0.5))
     img = img.resize((COLS, ROWS), Image.LANCZOS)
     img = ImageOps.autocontrast(img, cutoff=1)
-    px = img.load()
+    n = len(RAMP) - 1
+    v = [[(1 - img.getpixel((x, y)) / 255) if invert else img.getpixel((x, y)) / 255 for x in range(COLS)] for y in range(ROWS)]
     lines = []
     for y in range(ROWS):
         row = ""
         for x in range(COLS):
-            v = 1 - px[x, y] / 255
-            row += RAMP[int(v * (len(RAMP) - 1))]
+            old = v[y][x]
+            lvl = min(n, max(0, round(old * n)))
+            err = old - lvl / n
+            row += RAMP[lvl]
+            if x + 1 < COLS: v[y][x + 1] += err * 7 / 16
+            if y + 1 < ROWS:
+                if x > 0: v[y + 1][x - 1] += err * 3 / 16
+                v[y + 1][x] += err * 5 / 16
+                if x + 1 < COLS: v[y + 1][x + 1] += err * 1 / 16
         lines.append(row.rstrip())
     return lines
 
@@ -94,10 +120,10 @@ def build(theme, art):
         f".key {{fill: {t['key']};}}", f".value {{fill: {t['value']};}}", f".addColor {{fill: {t['add']};}}",
         f".delColor {{fill: {t['dele']};}}", f".cc {{fill: {t['cc']};}}", "text, tspan {white-space: pre;}", "</style>",
         f'<rect width="{W}px" height="530px" fill="{t["bg"]}" rx="15"/>',
-        f'<text x="15" y="30" fill="{t["fg"]}" class="ascii">',
+        f'<text x="15" y="30" fill="{ART_COLOR or t["fg"]}" class="ascii" font-size="{ART_FONT}px">',
     ]
     for i, line in enumerate(art):
-        out.append(f'<tspan x="15" y="{30 + 20 * i}">{escape(line)}</tspan>')
+        out.append(f'<tspan x="15" y="{30 + ART_LH * i}">{escape(line)}</tspan>')
     out.append("</text>")
     out.append(f'<text x="{X}" y="30" fill="{t["fg"]}">')
     y = 30
