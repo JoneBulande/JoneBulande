@@ -47,21 +47,11 @@ def ascii_art(path, invert=False):
     """Floyd-Steinberg dithered ASCII. Dark theme: light areas dense. Light theme: dark areas dense (invert=True)."""
     img = Image.open(path).convert("L")
     if not invert:
-        # dark theme: light areas (face, neck) are drawn dense, dark areas (hair, outlines) stay faint,
-        # and the white background is removed entirely
-        orig = img.copy()
+        # dark theme: only light areas (face, neck) are drawn; dark areas (hair, outlines) and the white background stay empty
         w, h = img.size
         for pt in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w - 1, h // 2), (0, h // 2)]:
             if img.getpixel(pt) > 200:
                 ImageDraw.floodfill(img, pt, 0, thresh=40)
-        o, f = orig.load(), img.load()
-        out = Image.new("L", (w, h))
-        po = out.load()
-        for yy in range(h):
-            for xx in range(w):
-                changed = f[xx, yy] == 0 and o[xx, yy] > 200
-                po[xx, yy] = 0 if changed else int(255 * (0.22 + 0.78 * o[xx, yy] / 255))
-        img = out
     # a character cell is ~4.8px wide x 10px tall at 8px font, so crop to that visual ratio first
     img = ImageOps.fit(img, (COLS * 48, ROWS * 100), centering=(0.5, 0.5))
     img = img.resize((COLS, ROWS), Image.LANCZOS)
