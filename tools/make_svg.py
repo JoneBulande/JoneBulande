@@ -2,7 +2,7 @@
 Generates dark_mode.svg and light_mode.svg (ASCII portrait + info panel).
 today.py later fills in the live GitHub numbers.
 
-Usage: python tools/make_svg.py path/to/photo.png
+Usage: python tools/make_svg.py tools/lain-avatar.jpg
 """
 import sys
 from html import escape
@@ -41,23 +41,19 @@ THEMES = {
 }
 
 
-def ascii_art(path, invert):
+def ascii_art(path, invert=False):
+    """Line-art style: dark pixels (hair, outlines) become dense characters, light pixels stay empty."""
     img = Image.open(path).convert("L")
-    img = ImageOps.fit(img, (COLS, ROWS), centering=(0.5, 0.5))
-    img = ImageOps.autocontrast(img, cutoff=2)
-    img = ImageEnhance.Contrast(img).enhance(1.3)
-    img = img.point(lambda p: int(255 * (p / 255) ** 0.6))  # brighten dark scenes
-    # characters are ~2x taller than wide, so the source was fitted to COLS x ROWS at aspect 2:1 on purpose
-    ramp = RAMP if not invert else RAMP[::-1]
-    # dark theme: bright pixels = dense chars; light theme: dark pixels = dense chars
+    # characters are ~9.6px wide and 20px tall, so crop to that visual ratio before shrinking
+    img = ImageOps.fit(img, (COLS * 10, ROWS * 20), centering=(0.5, 0.5))
+    img = img.resize((COLS, ROWS), Image.LANCZOS)
+    img = ImageOps.autocontrast(img, cutoff=1)
     px = img.load()
     lines = []
     for y in range(ROWS):
         row = ""
         for x in range(COLS):
-            v = px[x, y] / 255
-            if invert:
-                v = 1 - v
+            v = 1 - px[x, y] / 255
             row += RAMP[int(v * (len(RAMP) - 1))]
         lines.append(row.rstrip())
     return lines
