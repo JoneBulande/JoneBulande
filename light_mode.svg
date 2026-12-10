@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="530px" font-size="16px">
+<style>
+@font-face {
+src: local('Consolas'), local('Consolas Bold');
+font-family: 'ConsolasFallback';
+font-display: swap;
+-webkit-size-adjust: 109%;
+size-adjust: 109%;
+}
+.key {fill: #953800;}
+.value {fill: #0a3069;}
+.addColor {fill: #1a7f37;}
+.delColor {fill: #cf222e;}
+.cc {fill: #c2cfde;}
+text, tspan {white-space: pre;}
+</style>
+<rect width="985px" height="530px" fill="#f6f8fa" rx="15"/>
+<text x="15" y="30" fill="#24292f" class="ascii">
+<tspan x="15" y="30">$$$$$$$$0ccccYLLcLLzUYZo$b1tt(txzU</tspan>
+<tspan x="15" y="50">$$$$$$$$MUYCXzXcYYLzZnZwhd++]fnXJL</tspan>
+<tspan x="15" y="70">$$$$$$$J$bfzj)-&gt;[juCWrk$$z(tuULZwZ</tspan>
+<tspan x="15" y="90">$$$$$$b~){-}&gt;   [)vuu[d$$[1fnYczYU</tspan>
+<tspan x="15" y="110">$$$$$$$(?&gt;&lt;&lt;&lt;. :i-fff-Q$W?)ncCYzYQ</tspan>
+<tspan x="15" y="130">$$$$$$$Y_&lt;&lt;&lt;~&#x27;   |)//if$W{[fcUCCLL</tspan>
+<tspan x="15" y="150">$$$$$$$?~&lt;&lt;&lt;~    1{[/)Z$$LfcJJUJYU</tspan>
+<tspan x="15" y="170">$$$$$xu&gt;&lt;&lt;&lt;&lt;!   !|[++fk$$UtYOUYU00</tspan>
+<tspan x="15" y="190">$$$$t&lt;+&lt;&lt;&lt;&lt;&lt;.  `({+-i&lt;U$$CxU0CCQZ0</tspan>
+<tspan x="15" y="210">$$bY]&gt;&lt;&lt;&lt;&lt;~&lt;   (1?])~~1L$ZvJQQ0Zww</tspan>
+<tspan x="15" y="230">$0_[f{&gt;&lt;&gt;[kb)_z$8%O#8b|r$WL0wZZwwZ</tspan>
+<tspan x="15" y="250">J-&lt;+1x/&lt;~k$$%$$$$$w#$pj)$oc0wZQ000</tspan>
+<tspan x="15" y="270">~&lt;~_{)j()$$$$$$$$$ZJ$$$U$$CQZwZZZO</tspan>
+<tspan x="15" y="290">i&gt;+i   ,~t$$$$$$$$$Y$$$$$$$wddbbbw</tspan>
+<tspan x="15" y="310">i&gt;~&lt;     :b$$$$$$$$a$$$$$$$$$$$$$$</tspan>
+<tspan x="15" y="330">!&gt;&lt;+&lt;     r$$$$$$$$%$$$$$$$$$$$$$$</tspan>
+<tspan x="15" y="350">!i&lt;~+&gt;    :%$$$$$$$$$$$$$$$$$8%Wob</tspan>
+<tspan x="15" y="370">!i&lt;~~+;    t$$$$$$$$$$$$$$$$Wkkbbp</tspan>
+<tspan x="15" y="390">!i&lt;~~+~    ;xCYtxczLc$$$$8$$$w0ZZL</tspan>
+<tspan x="15" y="410">&lt;i&lt;~~++`   : }v]}(njrbZwpp$$$$OZLY</tspan>
+<tspan x="15" y="430">i~+&lt;~~+l   &quot;i ()xb$$M%$$$bM$$$kZUY</tspan>
+<tspan x="15" y="450">/{{+++_~   `?I,(pcuC0o$bMo%#$$$pUY</tspan>
+<tspan x="15" y="470">]k#n[+][:   -+!^_UOpdQLUJLJYJLLJzz</tspan>
+<tspan x="15" y="490">I/$$x?&lt;?{&quot;  +-?~;I&lt;/pYxxrjjfffffff</tspan>
+<tspan x="15" y="510">lix$$f~~_}]-)1-~+~&gt;^ ,_[frxxnxnxxr</tspan>
+</text>
+<text x="370" y="30" fill="#24292f">
+<tspan x="370" y="30">jone@bulande</tspan> -—————————————————————————————————————————-—-
+<tspan x="370" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ..................................... </tspan><tspan class="value">Windows, Linux</tspan>
+<tspan x="370" y="70" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ....................................... </tspan><tspan class="value">Mozambique</tspan>
+<tspan x="370" y="90" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">Full Stack Developer (MERN + Flutter)</tspan>
+<tspan x="370" y="110" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ............................................ </tspan><tspan class="value">VSCode</tspan>
+<tspan x="370" y="130" class="cc">. </tspan>
+<tspan x="370" y="150" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">JavaScript, TypeScript, Dart</tspan>
+<tspan x="370" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">HTML, CSS, JSON, YAML</tspan>
+<tspan x="370" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Portuguese, English</tspan>
+<tspan x="370" y="210" class="cc">. </tspan>
+<tspan x="370" y="230" class="cc">. </tspan><tspan class="key">Stack</tspan>.<tspan class="key">Web</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">React, Node.js, Express, MongoDB</tspan>
+<tspan x="370" y="250" class="cc">. </tspan><tspan class="key">Stack</tspan>.<tspan class="key">Mobile</tspan>:<tspan class="cc"> ....... </tspan><tspan class="value">Flutter, Riverpod / Bloc, Firebase</tspan>
+<tspan x="370" y="290">- Contact</tspan> -————————————————————————————————————————————-—-
+<tspan x="370" y="310" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">JoneBulande</tspan>
+<tspan x="370" y="330" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">JoneBulande</tspan>
+<tspan x="370" y="450">- GitHub Stats</tspan> -———————————————————————————————————————-—-
+<tspan x="370" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">—</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">—</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ........... </tspan><tspan class="value" id="star_data">—</tspan>
+<tspan x="370" y="490" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> ................. </tspan><tspan class="value" id="commit_data">—</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ....... </tspan><tspan class="value" id="follower_data">—</tspan>
+<tspan x="370" y="510" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">—</tspan> ( <tspan class="addColor" id="loc_add">—</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">—</tspan><tspan class="delColor">--</tspan> )
+</text>
+</svg>
